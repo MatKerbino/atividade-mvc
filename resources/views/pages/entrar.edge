@@ -1,0 +1,21 @@
+@layouts.publico({ title: 'Entrar' })
+  <div class="entrada">
+    <div class="entrada-etiqueta" aria-hidden="true">
+      <span>Estoque da Loja</span>
+      <strong>Tudo o que está na prateleira, num lugar só.</strong>
+    </div>
+    <section class="entrada-form" aria-labelledby="titulo">
+      <h1 id="titulo">Entrar</h1>
+      @if(flashMessages.has('ok'))
+        <p class="aviso" role="status">{{ flashMessages.get('ok') }}</p>
+      @end
+      <form method="post" action="/entrar" novalidate>
+        {{ csrfField() }}
+        @!campo({ name: 'email', label: 'E-mail', type: 'email', required: true, autocomplete: 'username', autofocus: true })
+        @!campo({ name: 'senha', label: 'Senha', type: 'password', autocomplete: 'current-password' })
+        <button class="primario" type="submit">Entrar</button>
+      </form>
+      <p class="demo"><strong>Versão de demonstração.</strong> Entre com qualquer e-mail e qualquer senha. Se o e-mail for de alguém da equipe, você entra com o perfil dessa pessoa.</p>
+    </section>
+  </div>
+@end

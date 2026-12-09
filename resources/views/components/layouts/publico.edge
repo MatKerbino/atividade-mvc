@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  @!layouts.cabeca({ title: $props.get('title') })
+</head>
+<body class="publico">
+  <main id="conteudo">
+    {{{ await $slots.main() }}}
+  </main>
+</body>
+</html>

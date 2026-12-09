@@ -1,0 +1,21 @@
+@layouts.app({ title: `Editar ${produto.nome}`, ativo: '/produtos' })
+  <section class="painel-form estreito" aria-labelledby="titulo-form">
+    <p class="voltar"><a href="/produtos">Voltar para a prateleira</a></p>
+    <h1 id="titulo-form">Editar {{ produto.nome }}</h1>
+    @include('partials/avisos')
+    @if(produto.foto)
+      <figure class="previa">
+        <img src="{{ produto.foto }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <figcaption>Não foi possível carregar a imagem desse link. Confira se você copiou o endereço da imagem, e não o da página.</figcaption>
+      </figure>
+    @end
+    <form method="post" action="/produtos/{{ produto.id }}?_method=PUT" novalidate>
+      {{ csrfField() }}
+      @include('pages/produtos/campos')
+      <div class="acoes">
+        <button class="primario" type="submit">Salvar alterações</button>
+        <a href="/produtos">Cancelar</a>
+      </div>
+    </form>
+  </section>
+@end

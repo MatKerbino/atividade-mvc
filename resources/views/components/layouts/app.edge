@@ -1,0 +1,34 @@
+@let(ativo = $props.get('ativo'))
+@let(abas = [{ href: '/', texto: 'Painel' }, { href: '/produtos', texto: 'Produtos' }])
+@if(usuario?.perfil === 'Administrador')
+  @assign(abas = [...abas, { href: '/usuarios', texto: 'Usuários' }])
+@end
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  @!layouts.cabeca({ title: $props.get('title') })
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Estoque da Loja</a>
+    <nav aria-label="Seções">
+      @each(aba in abas)
+        <a href="{{ aba.href }}" {{ html.attrs({ 'aria-current': aba.href === ativo ? 'page' : false }) }}>{{ aba.texto }}</a>
+      @end
+    </nav>
+    @if(usuario)
+      <div class="conta">
+        <span class="conta-nome">{{ usuario.nome }}<small>{{ usuario.perfil }}</small></span>
+        <form method="post" action="/sair">
+          {{ csrfField() }}
+          <button class="sair" type="submit">Sair</button>
+        </form>
+      </div>
+    @end
+  </header>
+  <main id="conteudo">
+    {{{ await $slots.main() }}}
+  </main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+@!campo({ name: 'nome', label: 'Nome do produto', valor: produto?.nome, required: true, maxlength: 80, autocomplete: 'off' })
+@!campo({ name: 'preco', label: 'Preço (R$)', valor: produto ? produto.preco.toFixed(2).replace('.', ',') : '', required: true, inputmode: 'decimal', autocomplete: 'off', dica: 'Use vírgula para os centavos: 12,50' })
+@!campo({ name: 'quantidade', label: 'Quantidade em estoque', valor: produto?.quantidade, required: true, inputmode: 'numeric', autocomplete: 'off', autofocus: foco === 'quantidade' })
+@!campo({ name: 'foto', label: 'Foto (opcional)', valor: produto?.foto, type: 'url', inputmode: 'url', autocomplete: 'off', placeholder: 'https://', dica: 'No Google Imagens, abra a foto, clique nela com o botão direito e escolha “Copiar endereço da imagem”.' })

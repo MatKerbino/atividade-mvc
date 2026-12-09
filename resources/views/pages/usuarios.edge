@@ -1,0 +1,57 @@
+@let(erros = flashMessages.get('inputErrorsBag', {}))
+@let(perfilAntigo = old('perfil'))
+@layouts.app({ title: 'Usuários', ativo: '/usuarios' })
+  @include('partials/avisos')
+  <div class="grade">
+    <section class="painel-form" aria-labelledby="titulo-form">
+      <h1 id="titulo-form">Novo usuário</h1>
+      <form method="post" action="/usuarios" novalidate>
+        {{ csrfField() }}
+        @!campo({ name: 'nome', label: 'Nome', required: true, maxlength: 80, autocomplete: 'off' })
+        @!campo({ name: 'email', label: 'E-mail', type: 'email', required: true, autocomplete: 'off' })
+        <div class="campo">
+          <label for="perfil">Perfil</label>
+          <select id="perfil" name="perfil" aria-describedby="perfil-dica{{ erros.perfil ? ' perfil-erro' : '' }}" {{ html.attrs({ 'aria-invalid': erros.perfil ? 'true' : false, autofocus: erros.perfil && !erros.nome && !erros.email }) }}>
+            <option value="">Escolha</option>
+            @each(perfil in ['Administrador', 'Operador'])
+              <option {{ html.attrs({ selected: perfilAntigo === perfil }) }}>{{ perfil }}</option>
+            @end
+          </select>
+          <p class="dica" id="perfil-dica">Operador cuida dos produtos. Administrador também cadastra a equipe.</p>
+          @if(erros.perfil)
+            <p class="erro" id="perfil-erro">{{ erros.perfil[0] }}</p>
+          @end
+        </div>
+        <button class="primario" type="submit">Adicionar usuário</button>
+      </form>
+    </section>
+    <section class="painel-lista" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Equipe <span class="total">{{ plural(usuarios.length, 'usuário', 'usuários') }}</span></h2>
+      @if(usuarios.length)
+        <ul class="pessoas">
+          @each(u in usuarios)
+            <li class="pessoa{{ flashMessages.get('novo') === u.id ? ' novo' : '' }}">
+              <span class="avatar" aria-hidden="true">{{ iniciais(u.nome) }}</span>
+              <div class="pessoa-dados">
+                <strong>{{ u.nome }}</strong>
+                <span>{{ u.email }}</span>
+                <span class="quando">Na equipe desde {{ formatarData(u.createdAt) }}</span>
+              </div>
+              <span class="perfil perfil-{{ u.perfil === 'Administrador' ? 'admin' : 'op' }}">{{ u.perfil }}</span>
+              @if(u.id === usuario.id)
+                <span class="voce">Você</span>
+              @else
+                <form method="post" action="/usuarios/{{ u.id }}?_method=DELETE">
+                  {{ csrfField() }}
+                  <button class="remover" type="submit" aria-label="Remover {{ u.nome }}">Remover</button>
+                </form>
+              @end
+            </li>
+          @end
+        </ul>
+      @else
+        <div class="vazio"><p>Ninguém cadastrado ainda.</p><p>Quem entra com um e-mail fora da equipe usa a conta de demonstração.</p></div>
+      @end
+    </section>
+  </div>
+@end

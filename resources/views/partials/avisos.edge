@@ -1,0 +1,7 @@
+@if(flashMessages.has('erro'))
+  <p class="aviso aviso-erro" role="alert">{{ flashMessages.get('erro') }}</p>
+@elseif(Object.keys(flashMessages.get('inputErrorsBag', {})).length)
+  <p class="aviso aviso-erro" role="alert">Não foi possível salvar. Corrija os campos marcados.</p>
+@elseif(flashMessages.has('ok'))
+  <p class="aviso" role="status">{{ flashMessages.get('ok') }}</p>
+@end

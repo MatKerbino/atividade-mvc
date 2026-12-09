@@ -1,0 +1,49 @@
+@layouts.app({ title: 'Painel', ativo: '/' })
+  <section class="resumo" aria-labelledby="ola">
+    <h1 id="ola">Olá, {{ usuario.nome.split(/\s+/)[0] }}.</h1>
+    @if(resumo.produtos)
+      <p class="frase">A prateleira tem <mark>{{ plural(resumo.produtos, 'produto', 'produtos') }}</mark>, <mark>{{ plural(resumo.unidades, 'unidade', 'unidades') }}</mark> no total, valendo <mark>{{ formatarPreco(resumo.valorEmEstoque) }}</mark>.</p>
+      <a class="botao" href="/produtos">Cadastrar produto</a>
+    @else
+      <p class="frase">A prateleira está vazia.</p>
+      <a class="botao" href="/produtos">Cadastrar o primeiro produto</a>
+    @end
+  </section>
+  @if(resumo.produtos)
+    <div class="colunas">
+      <section aria-labelledby="t-repor">
+        <h2 id="t-repor">Precisa repor <span class="total">5 unidades ou menos</span></h2>
+        @if(resumo.repor.length)
+          <ul class="lista-simples">
+            @each(p in resumo.repor)
+              <li>
+                <span>
+                  <strong>{{ p.nome }}</strong>
+                  @if(p.quantidade === 0)
+                    <span class="sem-estoque">Acabou</span>
+                  @else
+                    <span class="pouco">{{ plural(p.quantidade, 'unidade', 'unidades') }}</span>
+                  @end
+                </span>
+                <a href="/produtos/{{ p.id }}/editar?foco=quantidade">Ajustar estoque</a>
+              </li>
+            @end
+          </ul>
+        @else
+          <p class="calmo">Nada para repor. Todos os produtos têm mais de 5 unidades.</p>
+        @end
+      </section>
+      <section aria-labelledby="t-recentes">
+        <h2 id="t-recentes">Cadastrados por último</h2>
+        <ul class="lista-simples">
+          @each(p in resumo.recentes)
+            <li>
+              <span><strong>{{ p.nome }}</strong><span class="quando">{{ formatarData(p.createdAt) }}</span></span>
+              <span class="preco-curto">{{ formatarPreco(p.preco) }}</span>
+            </li>
+          @end
+        </ul>
+      </section>
+    </div>
+  @end
+@end

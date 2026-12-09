@@ -1,0 +1,61 @@
+@layouts.app({ title: 'Produtos', ativo: '/produtos' })
+  @include('partials/avisos')
+  <div class="grade">
+    <section class="painel-form" aria-labelledby="titulo-form">
+      <h1 id="titulo-form">Novo produto</h1>
+      <form method="post" action="/produtos" novalidate>
+        {{ csrfField() }}
+        @include('pages/produtos/campos')
+        <button class="primario" type="submit">Adicionar produto</button>
+      </form>
+    </section>
+    <section class="painel-lista" aria-labelledby="titulo-lista">
+      <div class="lista-topo">
+        <h2 id="titulo-lista">Prateleira <span class="total">{{ q ? `${formatarNumero(produtos.length)} de ${plural(total, 'produto', 'produtos')}` : plural(total, 'produto', 'produtos') }}</span></h2>
+        @if(total)
+          <form class="busca" method="get" action="/produtos" role="search">
+            <label class="oculto" for="q">Buscar produto pelo nome</label>
+            <input id="q" name="q" type="search" value="{{ q }}" placeholder="Buscar pelo nome">
+            <button type="submit">Buscar</button>
+            @if(q)
+              <a href="/produtos">Limpar</a>
+            @end
+          </form>
+        @end
+      </div>
+      @if(produtos.length)
+        <ul class="etiquetas">
+          @each(p in produtos)
+            <li class="etiqueta{{ flashMessages.get('novo') === p.id ? ' novo' : '' }}">
+              @if(p.foto)
+                <img class="etiqueta-foto" src="{{ p.foto }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+              @end
+              <span class="etiqueta-nome">{{ p.nome }}</span>
+              <span class="etiqueta-preco">{{ formatarPreco(p.preco) }}</span>
+              <span class="etiqueta-estoque">
+                @if(p.quantidade === 0)
+                  <span class="sem-estoque">Sem estoque</span>
+                @elseif(p.quantidade <= 5)
+                  <span class="pouco">{{ plural(p.quantidade, 'unidade', 'unidades') }} em estoque</span>
+                @else
+                  {{ plural(p.quantidade, 'unidade', 'unidades') }} em estoque
+                @end
+              </span>
+              <div class="etiqueta-acoes">
+                <a href="/produtos/{{ p.id }}/editar" aria-label="Editar {{ p.nome }}">Editar</a>
+                <form method="post" action="/produtos/{{ p.id }}?_method=DELETE">
+                  {{ csrfField() }}
+                  <button class="remover" type="submit" aria-label="Remover {{ p.nome }}">Remover</button>
+                </form>
+              </div>
+            </li>
+          @end
+        </ul>
+      @elseif(total)
+        <div class="vazio"><p>Nenhum produto com “{{ q }}”.</p><p>Confira a grafia ou <a href="/produtos">veja todos os produtos</a>.</p></div>
+      @else
+        <div class="vazio"><p>A prateleira está vazia.</p><p>Adicione o primeiro produto no formulário ao lado.</p></div>
+      @end
+    </section>
+  </div>
+@end

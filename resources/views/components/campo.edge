@@ -1,0 +1,27 @@
+@let(nome = $props.get('name'))
+@let(erros = flashMessages.get('inputErrorsBag', {})[nome])
+@let(antigo = $props.get('type') === 'password' ? undefined : old(nome))
+@let(dica = $props.get('dica'))
+@let(descricao = [dica ? `${nome}-dica` : '', erros ? `${nome}-erro` : ''].filter(Boolean).join(' '))
+<div class="campo">
+  <label for="{{ nome }}">{{ $props.get('label') }}</label>
+  <input {{
+    $props
+      .only(['type', 'inputmode', 'placeholder', 'required', 'maxlength', 'autocomplete'])
+      .merge({
+        id: nome,
+        name: nome,
+        value: String(antigo === undefined ? ($props.get('valor') ?? '') : (antigo ?? '')),
+        'aria-invalid': erros ? 'true' : false,
+        'aria-describedby': descricao || false,
+        autofocus: erros || $props.get('autofocus') ? true : false,
+      })
+      .toAttrs()
+  }}>
+  @if(dica)
+    <p class="dica" id="{{ nome }}-dica">{{ dica }}</p>
+  @end
+  @if(erros)
+    <p class="erro" id="{{ nome }}-erro">{{ erros[0] }}</p>
+  @end
+</div>
